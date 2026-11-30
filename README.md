@@ -33,10 +33,10 @@ bun run dev
 
 ## Supabase (optional)
 
-The app is fully functional without it (guest mode, localStorage). To enable
-accounts + sync: create a Supabase project, run `supabase/schema.sql` in its
-SQL editor, enable email auth, and set `VITE_SUPABASE_URL` +
-`VITE_SUPABASE_PUBLISHABLE_KEY` (see `.env.example`).
+Accounts + sync run on the shared StickAroundLife Supabase project — the app
+owns `breath_sessions` (see `supabase/schema.sql`) and shares `auth.users` with
+the journal app, so one login works on both. Without the env vars the app is
+fully functional in guest mode (localStorage).
 
 ## Deploy
 
