@@ -76,3 +76,17 @@ body { background: var(--color-paper); color: var(--color-ink); font-family: var
   36% { transform: scale(1); }
   55% { transform: scale(1); }
 }
+
+.scene-chip {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.4rem 0.8rem 0.4rem 0.4rem; border-radius: 999px;
+  border: 1.5px solid var(--color-line); background: #fff;
+  font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: border-color 0.12s;
+}
+.scene-chip .swatch { width: 1.5rem; height: 1.5rem; border-radius: 50%; }
+.scene-chip.on { border-color: var(--color-breath); }
+.scene-chip.on .swatch { box-shadow: 0 0 0 2px var(--color-breath-soft); }
+
+.session-scene .phase-hint { color: rgba(255,255,255,0.88); text-shadow: 0 1px 6px rgba(0,0,0,0.55); }
+.session-scene .btn-ghost { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.4); color: #fff; backdrop-filter: blur(4px); }
+.session-scene .btn-ghost:hover { border-color: rgba(255,255,255,0.8); }

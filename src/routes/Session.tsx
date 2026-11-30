@@ -8,13 +8,22 @@ import { saveSession, loadSessions, type BreathSession } from '../lib/sessions'
 import { coachSession, type Coaching } from '../lib/coaching'
 import { streakDays } from '../lib/stats'
 import { cuePhase, cueDone, cuesEnabled, setCuesEnabled } from '../lib/audio'
+import { scenes, sceneById, techniqueScene } from '../lib/scenes'
+import { SceneCanvas } from '../components/SceneCanvas'
 
 type Stage = 'setup' | 'running' | 'done'
+const SCENE_KEY = 'stillpoint-scene'
 
 export function Session() {
   const { id } = useParams()
   const t = techniqueById(id)
   const [stage, setStage] = useState<Stage>('setup')
+  const [sceneId, setSceneId] = useState<string>(() => {
+    const stored = localStorage.getItem(SCENE_KEY)
+    return stored && scenes.some((s) => s.id === stored)
+      ? stored
+      : (techniqueScene[id ?? ''] ?? scenes[0].id)
+  })
   const [calmBefore, setCalmBefore] = useState<number>()
   const [calmAfter, setCalmAfter] = useState<number>()
   const [cues, setCues] = useState(cuesEnabled())
@@ -114,6 +123,27 @@ export function Session() {
         </div>
 
         <div className="card p-5 mt-4">
+          <h2 className="font-semibold text-sm mb-1">Pick your space</h2>
+          <p className="text-xs text-mist mb-3">The world you breathe in.</p>
+          <div className="flex gap-2.5 flex-wrap">
+            {scenes.map((s) => (
+              <button
+                key={s.id}
+                onClick={() => {
+                  setSceneId(s.id)
+                  localStorage.setItem(SCENE_KEY, s.id)
+                }}
+                title={s.hint}
+                className={`scene-chip ${sceneId === s.id ? 'on' : ''}`}
+              >
+                <span className="swatch" style={{ background: s.swatch }} />
+                {s.name}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="card p-5 mt-4">
           <h2 className="font-semibold text-sm mb-1">How calm are you right now?</h2>
           <p className="text-xs text-mist mb-3">Optional — helps the coaching after.</p>
           <div className="flex gap-2">
@@ -146,20 +176,24 @@ export function Session() {
 
   if (stage === 'running' && state)
     return (
-      <div className="pt-10 flex flex-col items-center">
-        <div className="phase-hint mb-8">
+      <div className="session-scene relative -mx-5 -mt-2 px-5 pt-14 pb-6 min-h-[calc(100vh-10rem)] flex flex-col items-center overflow-hidden rounded-2xl">
+        <SceneCanvas scene={sceneById(sceneId)} />
+        <div className="absolute inset-0 bg-paper/15" aria-hidden="true" />
+        <div className="phase-hint mb-8 relative z-10">
           Breath {Math.min(state.cycle, t.cycles)} of {t.cycles}
         </div>
-        <BreathGuide
-          label={state.done ? 'Done' : state.phase.label}
-          count={state.done ? '' : `${Math.ceil(state.phaseLeft)}`}
-          scale={state.done ? 0.6 : state.phase.scale}
-          durationMs={state.phase.seconds * 1000}
-          progress={Math.min(state.elapsed / (totalMs / 1000), 1)}
-        />
-        <div className="phase-hint mt-12">{Math.ceil(state.totalLeft)}s remaining</div>
+        <div className="relative z-10">
+          <BreathGuide
+            label={state.done ? 'Done' : state.phase.label}
+            count={state.done ? '' : `${Math.ceil(state.phaseLeft)}`}
+            scale={state.done ? 0.6 : state.phase.scale}
+            durationMs={state.phase.seconds * 1000}
+            progress={Math.min(state.elapsed / (totalMs / 1000), 1)}
+          />
+        </div>
+        <div className="phase-hint mt-12 relative z-10">{Math.ceil(state.totalLeft)}s remaining</div>
 
-        <div className="flex items-center gap-3 mt-8">
+        <div className="flex items-center gap-3 mt-8 relative z-10">
           <button
             className="btn-ghost"
             onClick={() => {

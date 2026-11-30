@@ -14,6 +14,8 @@ backend for accounts + cross-device session sync (magic-link auth).
   Sigh (double-inhale + long exhale), Belly/Diaphragmatic (4-6)
 - **Guided sessions**: animated orb with per-phase pacing, optional WebAudio
   tone cues, breath counter, progress ring
+- **Atmospheres**: procedural canvas scenes (Rainforest, Deep Water, Night
+  Sky, First Light, Campfire) behind the guide — no image assets
 - **Coaching**: rule-based post-session advice from completion %, calm
   before/after ratings, streak, and weekly volume — no AI dependency
 - **Recording**: every session saves locally and syncs to Supabase when signed

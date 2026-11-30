@@ -17,6 +17,10 @@ v4 + React Router + optional Supabase.
   calm delta, streak, weekly volume).
 - `src/lib/audio.ts` — WebAudio sine cues per phase; lazily created on
   gesture, toggleable.
+- `src/lib/scenes.ts` + `components/SceneCanvas.tsx` — procedural canvas
+  atmospheres (forest/ocean/night/meadow/ember) rendered behind the guide;
+  `seed()` builds particles, `render()` draws each frame. `techniqueScene`
+  maps defaults; user override persists in `stillpoint-scene` localStorage.
 - `src/lib/auth.tsx` — Supabase email magic link; `supabaseConfigured=false`
   keeps everything in guest mode.
 - `src/components/BreathGuide.tsx` — orb + SVG progress ring; orb scale is a
