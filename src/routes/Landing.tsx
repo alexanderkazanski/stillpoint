@@ -159,7 +159,7 @@ export function Landing() {
           Open Stillpoint <ArrowRight size={18} />
         </Link>
         <p className="text-xs text-mist mt-6">
-          Stillpoint is a StickAroundLife app · breathing exercises are generally safe — stop if you
+          Stillpoint is a StickAroundLife app · <Link to="/pricing" className="underline underline-offset-2">Pro optional</Link> · breathing exercises are generally safe — stop if you
           feel dizzy and breathe normally.
         </p>
       </section>
