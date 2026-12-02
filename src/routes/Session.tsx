@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Play, Square, Volume2, VolumeX, ArrowLeft, Check } from 'lucide-react'
 import { techniqueById, sessionSeconds } from '../lib/techniques'
 import { breathAt } from '../lib/breath'
@@ -10,12 +10,15 @@ import { streakDays } from '../lib/stats'
 import { cuePhase, cueDone, cuesEnabled, setCuesEnabled } from '../lib/audio'
 import { scenes, sceneById, techniqueScene } from '../lib/scenes'
 import { SceneCanvas } from '../components/SceneCanvas'
+import { usePro, PRO_SCENES } from '../lib/pro'
 
 type Stage = 'setup' | 'running' | 'done'
 const SCENE_KEY = 'stillpoint-scene'
 
 export function Session() {
   const { id } = useParams()
+  const navigate = useNavigate()
+  const { isPro } = usePro()
   const t = techniqueById(id)
   const [stage, setStage] = useState<Stage>('setup')
   const [sceneId, setSceneId] = useState<string>(() => {
@@ -126,20 +129,24 @@ export function Session() {
           <h2 className="font-semibold text-sm mb-1">Pick your space</h2>
           <p className="text-xs text-mist mb-3">The world you breathe in.</p>
           <div className="flex gap-2.5 flex-wrap">
-            {scenes.map((s) => (
-              <button
-                key={s.id}
-                onClick={() => {
-                  setSceneId(s.id)
-                  localStorage.setItem(SCENE_KEY, s.id)
-                }}
-                title={s.hint}
-                className={`scene-chip ${sceneId === s.id ? 'on' : ''}`}
-              >
-                <span className="swatch" style={{ background: s.swatch }} />
-                {s.name}
-              </button>
-            ))}
+            {scenes.map((s) => {
+              const locked = PRO_SCENES.has(s.id) && !isPro
+              return (
+                <button
+                  key={s.id}
+                  onClick={() => {
+                    if (locked) return navigate('/pricing')
+                    setSceneId(s.id)
+                    localStorage.setItem(SCENE_KEY, s.id)
+                  }}
+                  title={locked ? 'Stillpoint Pro' : s.hint}
+                  className={`scene-chip ${sceneId === s.id ? 'on' : ''}`}
+                >
+                  <span className="swatch" style={{ background: s.swatch }} />
+                  {s.name}{locked ? ' 🔒' : ''}
+                </button>
+              )
+            })}
           </div>
         </div>
 
